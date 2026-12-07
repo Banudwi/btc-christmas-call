@@ -7,6 +7,11 @@ Run: python3 main.py
 
 import os
 
+# The entry is one fixed string: live BTC snapshot ($47,482, +7.4% / 24h,
+# $46.1B volume), the three drivers into year-end (ETF flows, macro
+# liquidity / rate-cut expectations, exchange balances + funding rates),
+# and a single Christmas Day 2026 call of $52,000 with its invalidation
+# level. Nothing here is computed at runtime, so the output never drifts.
 ENTRY = (
     "Bitcoin trades near $47,482, up 7.4% in 24 hours on $46.1B volume, "
     "reclaiming $47,000 after a sharp rebound. The drivers into year-end: "
@@ -22,6 +27,9 @@ ENTRY = (
 
 
 def main() -> None:
+    # Output dir is overridable for local verification runs; the default
+    # /output matches the make.fun harness. The entry text itself is
+    # written byte-for-byte, so the sha256 is identical either way.
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
